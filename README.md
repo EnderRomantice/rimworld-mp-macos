@@ -48,6 +48,8 @@ python3 -m rwserver start
 
 每次也可以在子命令前指定 `--root`，例如 `python3 -m rwserver --root "$RW_SERVER_ROOT" status`。它优先于环境变量。多实例必须分开目录和端口。
 
+World 模式可选用[远古遗迹修复](docs/world-shrines.md)，让玩家首次建殖民地时按单人开局规则尝试生成遗迹。已有地图的补建需单独执行。
+
 ## 日常命令
 
 | 命令 | 行为 |

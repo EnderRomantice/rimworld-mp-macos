@@ -8,7 +8,7 @@ import socket
 import subprocess
 import time
 
-from . import process
+from . import process, shrines
 from .config import read_object, validate
 from .install import MODS
 from .saves import request_command
@@ -67,13 +67,12 @@ def start(root: Path, timeout: float = 180) -> dict:
     if process.find_pid(root) is not None:
         raise ValueError("进程已存在，未重复启动。请用 status 检查。")
     port = preflight(root)
+    env = shrines.startup_environment(root)
     # Preserve old files for diagnosis. Never replay a previous session's mailbox.
     for name in ("console.log", "server-commands.txt", "server-stopped.txt", "server-status.json"):
         path = root / name
         if path.exists() or path.is_symlink():
             path.replace(root / (name + ".prev"))
-    env = dict(os.environ, DOTNET_gcServer="1")
-    env.pop("DOTNET_STARTUP_HOOKS", None)
     with (root / "console.log").open("xb") as output:
         child = subprocess.Popen(
             process.launch_args(root), cwd=process.game_dir(root), env=env,
@@ -92,6 +91,8 @@ def start(root: Path, timeout: float = 180) -> dict:
             else:
                 if state["ProcessId"] != child.pid or state["Port"] != port:
                     raise ValueError("就绪的进程或端口与预期不符，请核对配置。")
+                if "DOTNET_STARTUP_HOOKS" in env:
+                    shrines.check_started(root, child.pid)
                 return state
         time.sleep(1)
     raise TimeoutError("启动超时，进程可能仍在加载。请检查 status 和日志，勿重复启动。")

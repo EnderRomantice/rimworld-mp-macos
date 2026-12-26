@@ -18,3 +18,7 @@
 !/.github/workflows/
 /.github/workflows/*
 !/.github/workflows/ci.yml
+!/shrines/
+/shrines/*
+!/shrines/*.cs
+!/shrines/*.csproj
