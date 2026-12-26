@@ -1,0 +1,24 @@
+{
+  "Settings": {
+    "ServerName": "RimWorld server",
+    "Visibility": "Private",
+    "Port": 29544,
+    "MaxPlayers": 8,
+    "Colonies": "Separate",
+    "Spectators": false,
+    "LanDiscovery": false,
+    "Cheats": "Off"
+  },
+  "Address": "",
+  "Password": "",
+  "Load": "latest",
+  "MinPlayers": 1,
+  "AutosaveMinutes": 10,
+  "KeepAutosaves": 5,
+  "KeepSaves": 10,
+  "KeepRunningEmpty": false,
+  "RestartOnModUpdate": false,
+  "ColonyThreads": false,
+  "OpenRouterPort": false,
+  "SteamRelay": false
+}

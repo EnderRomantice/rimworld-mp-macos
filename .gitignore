@@ -1,0 +1,20 @@
+# Only source, tests and documentation belong in this repository.
+/*
+!/.gitignore
+!/README.md
+!/docs/
+!/rwserver/
+!/tests/
+!/.github/
+!/LICENSE
+/docs/*
+!/docs/*.md
+/rwserver/*
+!/rwserver/*.py
+!/rwserver/server.example.json
+/tests/*
+!/tests/*.py
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/ci.yml
